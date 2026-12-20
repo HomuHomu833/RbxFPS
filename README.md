@@ -8,6 +8,7 @@ Works through [**Shizuku**](https://github.com/RikkaApps/Shizuku) or **Root**.
 2. Pick [**Shizuku**](https://github.com/RikkaApps/Shizuku) or **Root**. Root also writes the file inside Roblox's own data.
 3. Choose an FPS, tap **Apply**. Roblox is force-closed so it re-reads the file.
 4. **Status** shows the files. **Remove** reverts.
+5. **Mark Roblox as game** sets Android's game category hint so Samsung Game Booster lists Roblox.
 
 ## Notes
 - Roblox only honours FFlags on its own allowlist and can lock the FPS cap from its servers.

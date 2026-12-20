@@ -1,5 +1,6 @@
 package com.homuhomu833.rbxfps
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -23,6 +24,7 @@ class MainActivity : AppCompatActivity() {
         const val TMP_DIR = "/data/local/tmp"
         const val ROBLOX_FILES = "/data/data/$ROBLOX/files"
         const val ROBLOX_DIR = "$ROBLOX_FILES/exe/ClientSettings"
+        const val SHIZUKU_PKG = "moe.shizuku.privileged.api"
         const val SHIZUKU_URL = "https://github.com/RikkaApps/Shizuku/releases"
         val FPS_VALUES = listOf(60, 90, 120, 144, 165, 200, 240)
         const val DEFAULT_FPS = 60
@@ -79,6 +81,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnStatus).setOnClickListener {
             exec("File status") { root -> dirs(root).map { statusCmd(it) } }
         }
+        findViewById<View>(R.id.btnGame).setOnClickListener {
+            exec("Mark Roblox as game") { root -> listOf(gameCmd(root)) }
+        }
     }
 
     override fun onDestroy() {
@@ -111,13 +116,23 @@ class MainActivity : AppCompatActivity() {
         return true
     }
 
+    /** Shizuku and Shizuku-next share one package; opens its download page when neither is installed. */
+    private fun openShizuku() {
+        try {
+            startActivity(
+                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+                    .setPackage(SHIZUKU_PKG).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        } catch (e: ActivityNotFoundException) {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SHIZUKU_URL)))
+        }
+    }
+
     private fun askForShizuku() {
         MaterialAlertDialogBuilder(this)
             .setTitle("Shizuku required")
-            .setMessage("Install and start Shizuku, or pick Root.")
-            .setPositiveButton("Get Shizuku") { _, _ ->
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SHIZUKU_URL)))
-            }
+            .setMessage("Start Shizuku, or pick Root.")
+            .setPositiveButton("Open Shizuku") { _, _ -> openShizuku() }
             .setNegativeButton("Cancel", null)
             .show()
     }
@@ -142,6 +157,13 @@ class MainActivity : AppCompatActivity() {
         return "am force-stop $ROBLOX; " +
             "if [ -e $f.rbxfps.bak ]; then mv $f.rbxfps.bak $f; " +
             "elif [ -e $f.rbxfps.none ]; then rm -f $f $f.rbxfps.none$rmdir; fi; echo $f restored"
+    }
+
+    // Samsung Game Booster only trusts the category hint, which Android accepts from the installer, as the shell user.
+    private fun gameCmd(root: Boolean): String {
+        val cmd = "pm set-installer $ROBLOX com.android.shell && " +
+            "CLASSPATH=${applicationInfo.sourceDir} app_process /system/bin ${CatHint::class.java.name} 0 $ROBLOX"
+        return if (root) "su 2000 -c '$cmd'" else cmd
     }
 
     private fun statusCmd(dir: String) = "ls -l $dir/ClientAppSettings.json 2>&1; cat $dir/ClientAppSettings.json 2>/dev/null"
