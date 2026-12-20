@@ -25,7 +25,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Roblox FPS override for rooted or Shizuku devices"
+            android:text="Roblox FPS override for Shizuku or rooted devices"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -53,17 +53,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    app:checkedButton="@id/btnModeRoot"
+                    app:checkedButton="@id/btnModeShizuku"
                     app:selectionRequired="true"
                     app:singleSelection="true">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnModeRoot"
-                        style="?attr/materialButtonOutlinedStyle"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Root" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnModeShizuku"
@@ -72,6 +64,14 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Shizuku" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnModeRoot"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Root" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
